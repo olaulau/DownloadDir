@@ -1,18 +1,21 @@
 <?php
 
 
-function vd($var) {
+function vd($var)
+{
 	echo "<pre>";
 	var_dump($var);
 	echo "</pre>";
 }
-function vdd($var) {
+function vdd($var)
+{
 	vd($var);
 	die;
 }
 
 
-function sizeToString($size) {
+function sizeToString($size)
+{
 	$factor = 1024;
 	$units = array("o", "Kio", "Mio", "Gio", "Tio", "Pio", "Eio", "Zio", "Yio");
 	foreach ($units as $i => $unit) {
@@ -27,7 +30,8 @@ function sizeToString($size) {
 }
 
 
-function new_subdir($prefix, $suffix) {
+function new_subdir($prefix, $suffix)
+{
 	if(empty($prefix))
 		$new_subdir = $suffix;
 	else
@@ -51,7 +55,8 @@ function new_subdir($prefix, $suffix) {
  *
  * @return array The sorted array.
  */
-function msort($array, $key, $sort_flags = SORT_REGULAR) {
+function msort($array, $key, $sort_flags = SORT_REGULAR) : array
+{
 	if (is_array($array) && count($array) > 0) {
 		if (!empty($key)) {
 			$mapping = array();
@@ -81,7 +86,8 @@ function msort($array, $key, $sort_flags = SORT_REGULAR) {
 }
 
 
-function getIcon($filename) {
+function getIcon ($filename) : string
+{
 	global $conf;
 	
 	$found = FALSE;
@@ -100,30 +106,31 @@ function getIcon($filename) {
 }
 
 
-function startsWith($haystack, $needle)
+function startsWith ($haystack, $needle) : bool
 {
-	return strpos($haystack, $needle) === 0;
+	return strpos ($haystack, $needle) === 0;
 }
 
-function endsWith($haystack, $needle)
+function endsWith ($haystack, $needle) : bool
 {
-	return substr($haystack, -strlen($needle)) == $needle;
+	return substr ($haystack, -strlen ($needle)) == $needle;
 }
 
-function endsWithCase($haystack, $needle) // case insensitive
+function endsWithCase ($haystack, $needle) : bool // case insensitive
 {
-	return (strcasecmp(substr($haystack, -strlen($needle)), $needle) == 0);
+	return (strcasecmp (substr ($haystack, -strlen ($needle)), $needle) == 0);
 }
 
 
-function redirect($url="") {
+function redirect ($url="") : void
+{
 	if(empty($url))
 		$url = $_SERVER["HTTP_REFERER"];
 	header("Location: $url");
 }
 
 
-function getAllSubdir ($dir, $subdir = "", $exclude = array())
+function getAllSubdir ($dir, $subdir = "", $exclude = array()) : array
 {
 	$cmd = "cd $dir/$subdir && find -type d";
 // 	$cmd = "$cmd 2>&1";
@@ -132,15 +139,12 @@ function getAllSubdir ($dir, $subdir = "", $exclude = array())
 
 	
 	$res = [];
-	foreach ($output as $file)
-	{
+	foreach ($output as $file) {
 		$current_dir = &$res;
 		$dirs = explode("/", $file);
 		array_shift($dirs);
-		foreach ($dirs as $dir)
-		{
-			if(!isset($current_dir [$dir]))
-			{
+		foreach ($dirs as $dir) {
+			if(!isset($current_dir [$dir])) {
 				$current_dir [$dir] = [];
 			}
 			$current_dir = &$current_dir [$dir];
@@ -150,7 +154,8 @@ function getAllSubdir ($dir, $subdir = "", $exclude = array())
 }
 
 
-function array_struct_flatten($array, $glue, $parent="") {
+function array_struct_flatten ($array, $glue, $parent="") : array
+{
 	$res = array();
 	foreach ($array as $key => $value) {
 		$res[] = $parent . $glue . $key;
@@ -162,8 +167,9 @@ function array_struct_flatten($array, $glue, $parent="") {
 }
 
 
-function toJstreeObject($tree, $text="/", $fullPath="", $level=0) {
-    if( is_array($tree) && count($tree)>0 ) {
+function toJstreeObject ($tree, $text="/", $fullPath="", $level=0) : array
+{
+    if (is_array ($tree) && count ($tree)>0 ) {
 		ksort($tree);
 		$children = array();
 		foreach($tree as $key => $value) {
@@ -173,9 +179,9 @@ function toJstreeObject($tree, $text="/", $fullPath="", $level=0) {
 	else
 		$children = FALSE;
 	
-	$opened = ($level==0);
+	$opened = $level == 0;
 
-	$res = array(
+	$res = array (
 			'id' => rawUrlencode($fullPath),
 			'text' => $text,
 			'state' =>
@@ -193,8 +199,8 @@ function toJstreeObject($tree, $text="/", $fullPath="", $level=0) {
  * http://stackoverflow.com/a/185725
  * @return string
  */
-function app_base_path() {
+function app_base_path () : string
+{
 	require_once __DIR__ . '/../root.inc.php';
-// 	echo URLADDR; die;
-	return rtrim(URLADDR,'/');
+	return rtrim (URLADDR,'/');
 }

@@ -11,7 +11,7 @@ require_once "../html-head.inc.php";
 	<script TYPE="text/javascript" src="../js/sha.js"></script>
 	<script type="text/javascript" src="../js/login.js"></script>
 
-<?php 
+<?php
 if(!empty($_SESSION["user"])) {
 	echo L::auth_already_authed_label . '.';
 }

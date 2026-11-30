@@ -28,15 +28,20 @@ This is a web file-manager, targeted for downloaded files.
 - git clone https://github.com/olaulau/DownloadDir
 - cd DownloadDir
 - composer install
-- ln -s <listing dir> apache_listing
+- create /apche_listing/ :
+	- ln -s <listing dir> apache_listing
+	or
+	- mkdir apache_listing; bindfs --perms=0770 <listing dir> apache_listing
 - cp includes/config.inc.dist.php includes/config.inc.php
 - vim includes/config.inc.php
 
 
 #### Dependencies (via composer) :
+- PHP 8.0
+	- plain old legacy PHP without framework
 - jQuery
-- jQuery UI
-- [jsTree](https://www.jstree.com/)
+	- jQuery UI
+	- [jsTree](https://www.jstree.com/)
 
 
 #### other resources :

@@ -1,4 +1,4 @@
-<?php 
+<?php
 require_once '../includes/ALL.inc.php';
 ?>
 <!DOCTYPE html>
@@ -8,7 +8,7 @@ require_once '../includes/ALL.inc.php';
 <title></title>
 </head>
 <body>
-<?php 
+<?php
 $original = !empty($_POST["original"]) ? $_POST["original"] : "";
 $hashed = !empty($_POST["original"]) ? hash("sha512", hash("sha512", $_POST["original"])) : "";
 ?>

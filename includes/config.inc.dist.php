@@ -1,6 +1,6 @@
 <?php
 
-$conf['debug'] = FALSE;
+$conf['debug'] = false;
 $conf['title'] = 'Downloads';
 $base_dir = "/home/user/downloads/";
 $base_url = "http://localhost/apache_listing/"; //you can use the git-ignored /apache_listing/ at the root of the project to point to $base_dir

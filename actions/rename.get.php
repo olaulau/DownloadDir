@@ -27,7 +27,7 @@ if(isset($_SESSION["user"])) {
 				<input type="hidden" name="redirect" value="<?=$_SERVER["HTTP_REFERER"]?>">
 				<button type="submit"><?= L::common_submit_button?></button>
 			</form>
-			<?php 
+			<?php
 		}
 		else {
 			echo L::actions_doesnt_exist;

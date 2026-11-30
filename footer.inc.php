@@ -1,5 +1,5 @@
 <p class="footer">
-	<?php 
+	<?php
 	$generation_end = microtime(TRUE);
 	$generation_time = $generation_end - $generation_start;
 	$generation_time = round($generation_time*1000);

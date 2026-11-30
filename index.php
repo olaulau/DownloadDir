@@ -7,7 +7,7 @@ require_once "html-head.inc.php";
 require_once "header.inc.php";
 
 
-if(isset($_SESSION["user"])) {
+if (isset($_SESSION ["user"])) {
 	?>
 <fieldset>
 	<legend><?= L::admin_actions_legend ?></legend>
@@ -53,29 +53,29 @@ echo "<br/><br/>";
 ?>
 <table>
 	<tr>
-<?php
-$current_url = new Url();
-$fields = array(
-	"icon" => '',
-	"name" => L::table_name_header,
-	"last_modified" => L::table_last_modified_header,
-	"size" => L::table_size_header
-);
-foreach ($fields as $field_name => $field_label) {
-	$url = clone $current_url;
-	$url->setQueryParameter("sort_field", $field_name);
-	if( $sort_field == $field_name  &&  $sort_order == "ASC" )
-		$url->setQueryParameter("sort_order", "DESC");
-	else
-		$url->setQueryParameter("sort_order", "ASC");
-	$u = $url->getFullUrl();
-	echo '		<th><a href="'.$u.'">'.$field_label.'</a></th>';
-	
-}
-if(isset($_SESSION["user"])) {
-	?>	<th>&nbsp;</th><?php
-}
-?>
+		<?php
+		$current_url = new Url();
+		$fields = array(
+			"icon" => '',
+			"name" => L::table_name_header,
+			"last_modified" => L::table_last_modified_header,
+			"size" => L::table_size_header
+		);
+		foreach ($fields as $field_name => $field_label) {
+			$url = clone $current_url;
+			$url->setQueryParameter("sort_field", $field_name);
+			if( $sort_field == $field_name  &&  $sort_order == "ASC" )
+				$url->setQueryParameter("sort_order", "DESC");
+			else
+				$url->setQueryParameter("sort_order", "ASC");
+			$u = $url->getFullUrl();
+			echo '		<th><a href="'.$u.'">'.$field_label.'</a></th>';
+			
+		}
+		if(isset($_SESSION ["user"])) {
+			?>	<th>&nbsp;</th><?php
+		}
+		?>
 	</tr>
 	
 	
@@ -85,26 +85,26 @@ foreach ($files_formated_data as $file_formated_data) {
 	<tr>
 		<td><?=$file_formated_data["icon"]?></td>
 		<td><?=$file_formated_data["name"]?>
-	<?php
-	if(isset($_SESSION["user"])) {
-		if(!empty($file_formated_data["link_destination"])) {
-			?>
-			<br/>
-			<?=$file_formated_data["link_destination"]?>
 			<?php
-		}
-	}
-	?>
+			if(isset($_SESSION ["user"])) {
+				if(!empty($file_formated_data["link_destination"])) {
+					?>
+					<br/>
+					<?=$file_formated_data["link_destination"]?>
+					<?php
+				}
+			}
+			?>
 			</td>
 			<td><?=$file_formated_data["last_modified"]?></td>
 			<td><?=$file_formated_data["size"]?></td>
-	<?php
-	if(isset($_SESSION["user"])) {
-		?>
-			<td><?=$file_formated_data["actions"]?></td>
-		<?php
-	}
-	?>
+			<?php
+			if(isset($_SESSION ["user"])) {
+				?>
+					<td><?=$file_formated_data["actions"]?></td>
+				<?php
+			}
+			?>
 	</tr>
 	<?php
 }
@@ -112,28 +112,28 @@ foreach ($files_formated_data as $file_formated_data) {
 
 
 
-<tr>
-<?php
-foreach ($fields as $field_name => $field_label) {
-	?>
-	<th>
+	<tr>
 	<?php
-	if($field_name === 'name') {
-		echo L::table_files_total;
-	}
-	if($field_name === 'size') {
-		$sum_of_files_size = sizeToString($sum_of_files_size);
-		echo $sum_of_files_size;
-	}
-	?>
-	</th>
-	<?php
-	
-}
-if(isset($_SESSION["user"])) {
-	?>	<th>&nbsp;</th><?php
-}
-?>
+		foreach ($fields as $field_name => $field_label) {
+			?>
+			<th>
+				<?php
+				if($field_name === 'name') {
+					echo L::table_files_total;
+				}
+				if($field_name === 'size') {
+					$sum_of_files_size = sizeToString($sum_of_files_size);
+					echo $sum_of_files_size;
+				}
+				?>
+			</th>
+			<?php
+			
+		}
+		if(isset($_SESSION["user"])) {
+			?>	<th>&nbsp;</th><?php
+		}
+		?>
 	</tr>
 
 </table>

@@ -152,7 +152,7 @@ class i18n {
                     throw new InvalidArgumentException($this->get_file_extension() . " is not a valid extension!");
             }
 
-            $compiled = "<?php class " . $this->prefix . " {\n";
+            $compiled = "<?phpclass " . $this->prefix . " {\n";
             $compiled .= $this->compile($config);
             $compiled .= 'public static function __callStatic($string, $args) {' . "\n";
             $compiled .= 'vprintf(constant("self::" . $string), $args);' . "\n";

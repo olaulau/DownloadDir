@@ -121,7 +121,7 @@ if($conf['debug'] === TRUE) echo "end of formating <br/>";
 ?>
 <table>
 	<tr>
-<?php 
+<?php
 $current_url = new Url();
 $fields = array(
 		"icon" => '',
@@ -141,7 +141,7 @@ foreach ($fields as $field_name => $field_label) {
 	
 }
 if(isset($_SESSION["user"])) {
-	?>	<th>&nbsp;</th><?php 
+	?>	<th>&nbsp;</th><?php
 }
 ?>
 	</tr>
@@ -153,7 +153,7 @@ foreach ($files_formated_data as $file_formated_data) {
 	<tr>
 		<td><?=$file_formated_data["icon"]?></td>
 		<td><?=$file_formated_data["name"]?>
-<?php 
+<?php
 if(isset($_SESSION["user"])) {
 	if(!empty($file_formated_data["realpath"])) {
 		?>
@@ -165,7 +165,7 @@ if(isset($_SESSION["user"])) {
 		</td>
 		<td><?=$file_formated_data["last_modified"]?></td>
 		<td><?=$file_formated_data["size"]?></td>
-<?php 
+<?php
 if(isset($_SESSION["user"])) {
 	?>
 		<td><?=$file_formated_data["actions"]?></td>
@@ -173,7 +173,7 @@ if(isset($_SESSION["user"])) {
 }
 ?>
 	</tr>
-	<?php 
+	<?php
 }
 
 ?>

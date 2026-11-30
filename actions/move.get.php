@@ -1,4 +1,4 @@
-<?php 
+<?php
 require_once '../includes/ALL.inc.php';
 $app_base_path = app_base_path();
 
@@ -82,7 +82,7 @@ if(isset($_SESSION["user"])) {
 				$('#new_subdir').val(tab.join('/'));
 			});
 			</script>
-			<?php 
+			<?php
 		}
 		else {
 			echo L::actions_doesnt_exist;

@@ -1,7 +1,7 @@
 <?php
 
-
-class Url {
+class Url
+{
 	private $scheme;
 	private $host;
 	private $port;
@@ -13,7 +13,8 @@ class Url {
 	
 	
 	
-	public function __construct($url = NULL) {
+	public function __construct ($url = NULL)
+	{
 		if(!isset($url))
 			$url = "http://" . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"];
 		
@@ -36,22 +37,26 @@ class Url {
 	}
 	
 	
-	public function removeQueryParameter($param) {
+	public function removeQueryParameter ($param) : void
+	{
 		unset($this->query[$param]);
 	}
 	
 	
-	public function setQueryParameter($param, $val) {
+	public function setQueryParameter ($param, $val) : void
+	{
 		$this->query[$param] = $val;
 	}
 	
 	
-	public function getQueryarameter($param) {
+	public function getQueryarameter ($param) : bool
+	{
 		return isset($this->query[$param]) ? $this->query[$param] : NULL;
 	}
 	
 	
-	public function getFullUrl() {
+	public function getFullUrl () : string
+	{
 		$reconstructed_query_string = http_build_query($this->query);
 
 		$reconstructed_url = self::http_build_url($this->scheme, $this->host, $this->port, $this->user, $this->pass, $this->path, $reconstructed_query_string, $this->fragment);
@@ -61,24 +66,25 @@ class Url {
 	
 	
 	
-	private static function http_build_url(
-				$scheme="http",
-				$host,
-				$port=80,
-				$user=NULL,
-				$pass=NULL,
-				$path="",
-				$query="",
-				$fragment=""
-		) {
-			$res = $scheme . "://";
-			$res .= $user ? $user.( $pass ? ":".$pass : "" )."@" : "";
-			$res .= $host . ( ($port == 80) ? "" : ":".$port );
-			$res .= $path;
-			$res .= $query ? "?".$query : "";
-			$res .= $fragment ? "#".$fragment : "";
-			return $res;
+	private static function http_build_url
+	(
+		?string $scheme = "http",
+		?string $host = "",
+		?int $port = 80,
+		?string $user = NULL,
+		?int $pass = NULL,
+		?string $path = "",
+		?string $query = "",
+		?string $fragment = ""
+	) : string
+	{
+		$res = $scheme . "://";
+		$res .= $user ? $user.( $pass ? ":".$pass : "" )."@" : "";
+		$res .= $host . ( ($port == 80) ? "" : ":".$port );
+		$res .= $path;
+		$res .= $query ? "?".$query : "";
+		$res .= $fragment ? "#".$fragment : "";
+		return $res;
 	}
 	
 }
-

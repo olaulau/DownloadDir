@@ -2,9 +2,9 @@
 require_once 'includes/ALL.inc.php';
 $app_base_path = app_base_path();
 
-Session::start();
+Session::start ();
 
-$subdir = isset($_GET["subdir"]) ? $_GET["subdir"] : "";
+$subdir = isset ($_GET["subdir"]) ? $_GET["subdir"] : "";
 
 
 // breadcrumb
@@ -34,7 +34,7 @@ $list = [];
 while($filename = $dir->read()) {
 	$list[] = $filename;
 }
-if($conf['debug'] === TRUE) echo "end of listing <br/>";
+if ($conf['debug'] === TRUE) echo "end of listing <br/>";
 
 
 // display with apache listing if header and footer found
