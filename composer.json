@@ -3,6 +3,7 @@
 	"require" : {
 		"components/jquery" : "^3",
 		"components/jqueryui" : "^1",
-		"vakata/jstree" : "^3.3"
+		"vakata/jstree" : "^3.3",
+		"philipp15b/php-i18n": "^4.0"
 	}
 }
