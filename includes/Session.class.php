@@ -21,7 +21,7 @@ class Session
 	public static function get_var (string $name) : string
 	{
 		session_start ();
-		$res = $_SESSION [$name];
+		$res = $_SESSION [$name] ?? "";
 		session_write_close ();
 		return $res;
 	}

@@ -6,8 +6,10 @@ require_once "index.ctrl.php";
 require_once "html-head.inc.php";
 require_once "header.inc.php";
 
+$user = Session::get_var ("user");
 
-if (isset($_SESSION ["user"])) {
+
+if (!empty ($user)) {
 	?>
 <fieldset>
 	<legend><?= L::admin_actions_legend ?></legend>
@@ -72,7 +74,7 @@ echo "<br/><br/>";
 			echo '		<th><a href="'.$u.'">'.$field_label.'</a></th>';
 			
 		}
-		if(isset($_SESSION ["user"])) {
+		if(!empty ($user)) {
 			?>	<th>&nbsp;</th><?php
 		}
 		?>
@@ -86,7 +88,7 @@ foreach ($files_formated_data as $file_formated_data) {
 		<td><?=$file_formated_data["icon"]?></td>
 		<td><?=$file_formated_data["name"]?>
 			<?php
-			if(isset($_SESSION ["user"])) {
+			if(!empty ($user)) {
 				if(!empty($file_formated_data["link_destination"])) {
 					?>
 					<br/>
@@ -99,7 +101,7 @@ foreach ($files_formated_data as $file_formated_data) {
 			<td><?=$file_formated_data["last_modified"]?></td>
 			<td><?=$file_formated_data["size"]?></td>
 			<?php
-			if(isset($_SESSION ["user"])) {
+			if(!empty ($user)) {
 				?>
 					<td><?=$file_formated_data["actions"]?></td>
 				<?php
@@ -130,7 +132,7 @@ foreach ($files_formated_data as $file_formated_data) {
 			<?php
 			
 		}
-		if(isset($_SESSION["user"])) {
+		if(!empty ($user)) {
 			?>	<th>&nbsp;</th><?php
 		}
 		?>

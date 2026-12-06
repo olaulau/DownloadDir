@@ -28,7 +28,7 @@ This is a web file-manager, targeted for downloaded files.
 - git clone https://github.com/olaulau/DownloadDir
 - cd DownloadDir
 - composer install
-- create /apche_listing/ :
+- create /apache_listing/ :
 	- ln -s <listing dir> apache_listing
 	or
 	- mkdir apache_listing; bindfs --perms=0770 <listing dir> apache_listing

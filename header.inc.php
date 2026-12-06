@@ -1,9 +1,12 @@
+<?php
+$user = Session::get_var ("user");
+?>
 <table width="100%" class="no_border">
 	<tr>
 		<td width="50%">
 			<?php
 			// rsync button
-			if(isset($_SESSION ["user"])) {
+			if (!empty ($user)) {
 				?>
 				<div>
 					<a href="actions/sync.action.php"><?= L::admin_rsync_button; ?></a>
@@ -32,11 +35,12 @@
 					</form>
 				</span>
 				<?php
-				if(!isset($_SESSION ["user"])) {
+				
+				if (empty ($user)) {
 					?><span><?= L::auth_guest ?> <a href="auth/login.php"><?= L::auth_loging_label ?></a></span></span><?php
 				}
 				else {
-					?><span><?=$_SESSION ["user"]?> <a href="auth/logout.action.php?>"><?= L::auth_logout_label ?></a></span><?php
+					?><span><?= $user ?> <a href="auth/logout.action.php?>"><?= L::auth_logout_label ?></a></span><?php
 				}
 				?>
 			</div>
