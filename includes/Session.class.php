@@ -11,8 +11,8 @@ class Session
 	
 	static function start () : void
 	{
-		$app_base_path = app_base_path ();
-		session_set_cookie_params (0, $app_base_path);
+		// $app_base_path = app_base_path ();
+		// session_set_cookie_params (0, $app_base_path); //TODO : très très buggé
 		
 		session_start ();
 		session_write_close ();

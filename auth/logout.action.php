@@ -2,9 +2,9 @@
 require_once '../includes/ALL.inc.php';
 
 Session::start();
-$user = Session::get_var ("user");
 
-if (!empty ($user)) {
+
+if (Auth::is_auth()) {
 	Auth::unregister();
 	redirect(); // redirect with the use of referrer
 }
