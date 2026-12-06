@@ -37,10 +37,10 @@ $user = Session::get_var ("user");
 				<?php
 				
 				if (empty ($user)) {
-					?><span><?= L::auth_guest ?> <a href="auth/login.php"><?= L::auth_loging_label ?></a></span></span><?php
+					?><span><?= L::auth_guest ?> <a href="auth/login.php"><?= L::auth_loging_label ?></a></span><?php
 				}
 				else {
-					?><span><?= $user ?> <a href="auth/logout.action.php?>"><?= L::auth_logout_label ?></a></span><?php
+					?><span><?= $user ?> <a href="auth/logout.action.php"><?= L::auth_logout_label ?></a></span><?php
 				}
 				?>
 			</div>
