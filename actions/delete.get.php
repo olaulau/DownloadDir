@@ -3,7 +3,7 @@ require_once '../includes/ALL.inc.php';
 
 Session::start();
 
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	if(!empty($_GET["file"])) {
 		$full_file = $base_dir."/" . $_GET["subdir"] . "/" . $_GET["file"];
 		if (is_link($full_file)) {

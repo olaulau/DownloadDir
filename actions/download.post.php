@@ -4,7 +4,7 @@ require_once '../includes/ALL.inc.php';
 Session::start();
 
 
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	if(!empty($_POST["url"])) {
 		$wget = "/usr/bin/wget";
 		$cd = "cd '$base_dir/".$_POST["subdir"]."'";

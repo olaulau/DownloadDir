@@ -4,7 +4,7 @@ require_once '../includes/ALL.inc.php';
 Session::start();
 
 
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	if(!empty($_POST["destination"])) {
 		$current_dir = $base_dir."/" . $_POST["subdir"];
 		if(file_exists($_POST["destination"]) || file_exists($current_dir.'/'.$_POST["destination"])) { // relative link

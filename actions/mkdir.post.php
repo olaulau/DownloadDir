@@ -4,7 +4,7 @@ require_once '../includes/ALL.inc.php';
 Session::start();
 
 
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	if(!empty($_POST["new_dir"])) {
 		$full_dir = realpath($base_dir) . "/" . (!empty($_POST["subdir"]) ? $_POST["subdir"]."/" : "") . $_POST["new_dir"];
 // 		vdd($full_dir);

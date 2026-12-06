@@ -4,7 +4,7 @@ require_once '../includes/ALL.inc.php';
 Session::start();
 
 
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	$s = new Syncer($conf["sync_script_dir"]);
 	if(isset($_GET['id'])) {
 		if(is_numeric($_GET['id'])) {

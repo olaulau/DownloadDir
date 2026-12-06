@@ -4,7 +4,7 @@ require_once '../includes/ALL.inc.php';
 Session::start();
 
 
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	if(!empty($_POST["file"]) && !empty($_POST["new_file"])) {
 		$full_file = $base_dir."/" . $_POST["subdir"] . "/" . $_POST["file"];
 		if(file_exists($full_file)) {

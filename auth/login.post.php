@@ -11,8 +11,7 @@ $password = $_POST["password_hashed"];
 if(!empty($user) && !empty($password)) {
 	$hashed = hash("sha512", $password);
 	if(isset($auth["users"][$user])  &&  $hashed == $auth["users"][$user]) {
-		Session::set_var("user", $user);
-		// 	echo "OK !";
+		Auth::register($user);
 		redirect($_POST["redirect"]);
 	}
 	else {

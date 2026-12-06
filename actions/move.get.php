@@ -17,7 +17,7 @@ Session::start();
 <body>
 
 <?php
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	if(!empty($_GET["file"])) {
 		$full_file = $base_dir."/" . $_GET["subdir"] . "/" . $_GET["file"];
 		if(file_exists($full_file)) {

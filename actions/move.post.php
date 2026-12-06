@@ -6,7 +6,7 @@ Session::start();
 
 // print_r($_POST); exit;
 
-if(isset($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	if(!empty($_POST["file"])) {
 		$full_file = $base_dir."/" . $_POST["subdir"] . "/" . $_POST["file"];
 		if(file_exists($full_file)) {

@@ -12,7 +12,7 @@ require_once "../html-head.inc.php";
 	<script type="text/javascript" src="../js/login.js"></script>
 
 <?php
-if(!empty($_SESSION["user"])) {
+if(Auth::is_auth()) {
 	echo L::auth_already_authed_label . '.';
 }
 else {
